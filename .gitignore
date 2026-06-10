@@ -1,0 +1,23 @@
+# === Backend ===
+backend/target/
+backend/src/main/resources/application.properties
+backend/.idea/
+backend/.vscode/
+backend/*.iml
+backend/*.iws
+backend/*.ipr
+backend/.apt_generated
+backend/.classpath
+backend/.factorypath
+backend/.project
+backend/.settings
+backend/.springBeans
+backend/.sts4-cache
+
+# === Scripts SQL avulsos ===
+*.sql
+
+# === Sistema ===
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Cliente - Agendamento Simples</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Painel do Cliente</a>
+            <div class="d-flex align-items-center text-white">
+                <span class="me-3" id="nomeClienteLogado">Cliente</span>
+
+                <!-- Sino de Notificações -->
+                <div class="dropdown me-3">
+                    <button class="btn btn-sm btn-outline-light position-relative" type="button"
+                            id="btnNotificacoes" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        <i class="fas fa-bell"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none"
+                              id="badgeNotificacoes">0</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow" style="min-width: 320px; max-height: 400px; overflow-y: auto;" aria-labelledby="btnNotificacoes">
+                        <li class="dropdown-header d-flex justify-content-between align-items-center px-3">
+                            <strong>Notificações</strong>
+                            <button class="btn btn-sm btn-link text-decoration-none p-0 d-none" id="btnLerTodas">Ler todas</button>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <div id="listaNotificacoes">
+                            <li class="text-center text-muted py-3"><small>Carregando...</small></li>
+                        </div>
+                    </ul>
+                </div>
+
+                <button id="btnSair" class="btn btn-sm btn-outline-light">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div id="alertaCliente" class="alert d-none" role="alert"></div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="mb-0 text-dark fw-bold">Meu Histórico de Agendamentos</h4>
+            <button class="btn btn-primary shadow-sm" data-bs-toggle="modal" data-bs-target="#modalAgendamento">
+                <i class="fas fa-plus-circle me-2"></i> Novo Agendamento
+            </button>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Profissional</th>
+                            <th>Serviço</th>
+                            <th>Data e Hora</th>
+                            <th>Status</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaHistorico">
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">Nenhum histórico encontrado.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalAgendamento" tabindex="-1" aria-labelledby="modalAgendamentoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary text-white border-0">
+                    <h5 class="modal-title fw-bold" id="modalAgendamentoLabel">Novo Agendamento</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="formNovoAgendamento">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">1. Escolha o Profissional</label>
+                            <select class="form-select bg-light" id="selectProfissional" required>
+                                <option value="" selected disabled>Carregando profissionais...</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">2. Qual serviço você precisa?</label>
+                            <select class="form-select bg-light" id="selectServico" required disabled>
+                                <option value="" selected disabled>Selecione um profissional primeiro...</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">3. Escolha a Data</label>
+                            <input type="date" class="form-control bg-light" id="inputData" required disabled>
+                            <small class="text-muted d-block mt-1">Selecione o serviço primeiro.</small>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-secondary">4. Horário Disponível</label>
+                            <select class="form-select bg-light" id="selectHorario" required disabled>
+                                <option value="">Selecione a data primeiro</option>
+                            </select>
+                            <small class="text-muted d-block mt-1">Apenas horários livres são exibidos.</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" id="btnConfirmarAgendamento">
+                            Solicitar Agendamento
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/notificacoes.js"></script>
+    <script src="js/cliente.js"></script>
+    
+    <script>
+        document.getElementById('btnSair').addEventListener('click', () => {
+            removerToken();
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
